@@ -14,13 +14,14 @@ Phụ trách gán cuboid 3D trên CVAT cho frame 7–11. Trong Phase 2, quản l
 
 ## 3. Đóng góp cụ thể
 
-- **Phase 1:** Đã gán và xuất 42 cuboid cho 5 frame được giao, gồm 14 ở frame 7, 10 ở frame 8 và 6 ở mỗi frame từ 9 đến 11.
-- **Lưu bản gốc và bản nộp:** Đã lưu riêng hai bản xuất dưới STT 3. Hai bản có cùng số cuboid ở từng frame và khác nhau ở 4 bản ghi cuboid.
+- **Trước kiểm chéo:** Đã gán và lưu bản gốc gồm 42 cuboid ở frame 7–11, với 14 khối ở frame 7, 10 ở frame 8 và 6 ở mỗi frame từ 9 đến 11.
+- **Sau đối chiếu frame 7 với Hoàng Phúc:** Đã cập nhật frame 7 theo kết quả ghi trong biên bản kiểm chéo. Bản nộp có 47 cuboid, gồm 19 ở frame 7, 10 ở frame 8 và 6 ở mỗi frame từ 9 đến 11. Còn chờ đối chiếu frame 11 với Đức Mạnh.
 
 ## 4. Bằng chứng
 
 - [Bản gốc Phase 1](../../nop_bai/p1/goc/3.json)
 - [Bản nộp Phase 1](../../nop_bai/p1/3.json)
+- [Biên bản kiểm chéo frame 7](../../KIEM_CHEO.md)
 
 ## 5. Tự đánh giá và bài học rút ra
 
