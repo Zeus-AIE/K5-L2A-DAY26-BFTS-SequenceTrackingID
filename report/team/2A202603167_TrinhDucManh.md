@@ -17,24 +17,26 @@ Tôi phụ trách hai mảng công việc song song trong nhóm BFTS:
 
 ## 3. Đóng góp cụ thể
 
-- **Hiệu chỉnh (frame 0 và 12):** Chờ cả nhóm họp chốt bảng thống nhất tại [QUYET_DINH.md](../../QUYET_DINH.md) (STT 2 phụ trách ghi sổ); đã rà trước ca cần thống nhất tại frame 2–3 (phân lớp `Car` hay `Van` cho xe ngược chiều làn trái tại `(39.05, 3.36)` / `(38.22, 3.42)`).
-- **Phase 1 (cuboid — khúc 11–16):** Đang chờ bản gán thủ công trực tiếp trên CVAT 2.81.0 cho frame 11–16 (tuân thủ [RULES.md](../../RULES.md), không dùng mô hình dự đoán hay nhãn có sẵn để tự sinh cuboid). Sau khi gán tay xong sẽ xuất nguyên bản vào `nop_bai/p1/goc/4.json` và `nop_bai/p1/4.json`.
-- **Kiểm chéo & QC sơ bộ (đã thực hiện có bằng chứng):**
-  - Đã kiểm định đầy đủ **1/5 lô Phase 1 hiện có trong repo** là [`nop_bai/p1/1.json`](../../nop_bai/p1/1.json) (STT 1 — Lã Thái Hòa, frame `0–3`, tổng **62 cuboid**: F0=15, F1=15, F2=16, F3=16; gồm 44 `Pedestrian`, 10 `Car`, 4 `Cyclist`, 4 `Truck`) đối chiếu trực tiếp với point cloud `.pcd` và ảnh camera `rgb.jpg` trong [`cvat/d26_nhom_backup.zip`](../../cvat/d26_nhom_backup.zip).
-  - Xác nhận các hạng mục đạt: `62/62` khối trong ngưỡng `≤ 40 m` (xa nhất `39,19 m`), `62/62` khối có `≥ 10` điểm LiDAR bên trong (thấp nhất `20` điểm), `62/62` khối để trống `gid` và ở chế độ `Shape`, cao độ đáy khớp mặt đường tốt.
-  - Ghi nhận **9 hạng mục cần sửa/rà soát** vào [KIEM_CHEO.md](../../KIEM_CHEO.md), nổi bật là: lỗi đảo hướng 180° trên `Car (24.10, 6.18)` ở frame gối 3 (`yaw = 360.0°` thay vì `±180.0°`), thiếu bản gốc `nop_bai/p1/goc/1.json`, 2 `Pedestrian` nhảy góc > 15° từ F2→F3 (`18,5°` và `18,0°`), nghi ngờ sót xe đỗ thứ 3 bên lề trái (`29–30` điểm LiDAR ở F0/F3), lỗi gắn tràn lan `uncertain = có` (`50/62` khối) và `truncated = có` (`17/62` khối nằm trong khung hình).
-  - Đã chạy công cụ kiểm tra chính thức `tools/kiem_tra.py --phase 1 --so-nguoi 5` (ghi nhận `10 lỗi, 1 cảnh báo`) và `--phase 2 --so-nguoi 5` (ghi nhận `24 lỗi, 2 cảnh báo`) để lập danh sách bàn giao các mục còn thiếu cho cả nhóm.
-  - Kiểm chéo vòng tròn `STT 4 → STT 5` (frame 16–24) và rà `khac_biet_p1.csv`: chờ STT 5 đẩy `nop_bai/p1/5.json` và đủ 5 tệp để ghép.
-- **Phase 2 (tracking & `gid`):** Chờ chốt Phase 1, tạo `nhom_p1.zip`, nhận `gid` tại frame 11 từ STT 3 qua [SO_ID.csv](../../SO_ID.csv) và hoàn tất tracking thủ công trên CVAT cho frame 11–16.
+- **Hiệu chỉnh & đồng thuận nhóm:** Đã đóng góp 9 đầu mục QC ban đầu từ lô STT 1 để STT 2 tổng hợp vào [QUYET_DINH.md](../../QUYET_DINH.md) (mục #1–#9), và áp dụng đầy đủ các quyết định chốt mới nhất (#10, #13, #14 về bỏ xe buýt ngoài 5 lớp và bỏ các vật ra ngoài khung ảnh RGB).
+- **Phase 1 (cuboid — khúc 11–16):**
+  - Tự gán tay trên CVAT 2.81.0 (task `P1`, chế độ `Shape`, để trống `gid`) và lưu nguyên bản gốc tại [`nop_bai/p1/goc/4.json`](../../nop_bai/p1/goc/4.json) gồm **73 cuboid** (F11=13, F12..F16=12; `73/73` khối đều có ≥ 36 điểm LiDAR và bám sát mặt đường).
+  - Sau khi đồng bộ các quyết định #10, #13, #14 và đối chiếu từng ảnh `rgb.jpg` F11–F16, tôi chỉnh sửa trực tiếp trên CVAT và xuất lại bản làm việc [`nop_bai/p1/4.json`](../../nop_bai/p1/4.json) gồm **60 cuboid** (F11=12, F12=11, F13=11, F14=9, F15=9, F16=8; gồm 36 `Pedestrian`, 15 `Car`, 6 `Van`, 3 `Cyclist`; gắn đúng `truncated = có` cho 6 khối chạm mép ảnh; giữ nguyên bản gốc `goc/4.json`).
+- **Kiểm chéo & QC (đã thực hiện có bằng chứng):**
+  - **QC sơ bộ lô STT 1 (`1.json`, frame 0–3, 62 cuboid):** phát hiện 9 lỗi (trong đó lỗi đảo hướng 180° tại F3, thiếu `goc/1.json`, và lớp `Van` đã được STT 1 cập nhật trên `main`).
+  - **Ghép thử đủ 5 thành viên (`tools/ghep.py`):** thu được 306 cuboid toàn chuỗi và 32 dòng bất đồng trong `khac_biet_p1.csv` (1 dòng F3 `1-2`, 15 dòng F11 `3-4`, 16 dòng F16 `4-5`).
+  - **Đối chiếu frame gối 11 (`STT 4 ↔ STT 3`):** ghi nhận chi tiết trong [KIEM_CHEO.md](../../KIEM_CHEO.md) các mục STT 3 cần cập nhật tại F11 (trùng 2 khối `Car (15.7, 6.0)`, còn `Truck` Bus, `Car` thay vì `Van`, thiếu 8 vật hiện rõ trên ảnh RGB F11, lệch chiều rộng `Cyclist`).
+  - **Kiểm chéo vòng tròn (`STT 4 → STT 5`, frame 16–24, 127 cuboid):** ghi nhận vào [KIEM_CHEO.md](../../KIEM_CHEO.md) 4 nhóm lỗi chính của `5.json`: 8 vật ngoài ảnh RGB tại F16, sót `Car (31.4, 6.6)` ở F16, 27 khối `Pedestrian` xa bên phải ngược hướng 180° (`yaw ≈ 0°`) xuyên suốt F16–F24, và 6 khối `Pedestrian` bên trái F16–F18 bị cụt chiều cao (`1,08 m` / `1,42 m`).
+- **Phase 2 (tracking & `gid`):** Chờ đồng bộ xong bất đồng frame gối 11 & 16, chốt `nop_bai/p1/nhom.json`, tạo `nhom_p1.zip`, nhận `gid` tại frame 11 từ STT 3 qua [SO_ID.csv](../../SO_ID.csv) và thực hiện tracking thủ công trên CVAT cho khúc 11–16.
 
 ## 4. Bằng chứng
 
+- Bản gốc cá nhân Phase 1 (73 cuboid, giữ nguyên trước kiểm chéo): [`nop_bai/p1/goc/4.json`](../../nop_bai/p1/goc/4.json)
+- Bản sau sửa Phase 1 (60 cuboid): [`nop_bai/p1/4.json`](../../nop_bai/p1/4.json)
 - Biên bản kiểm chéo & QC do STT 4 cập nhật: [`KIEM_CHEO.md`](../../KIEM_CHEO.md)
-- Lô Phase 1 đã kiểm định (62 cuboid, frame 0–3): [`nop_bai/p1/1.json`](../../nop_bai/p1/1.json)
-- Bản gốc cá nhân STT 4 (chờ xuất từ CVAT sau khi gán tay): `nop_bai/p1/goc/4.json`, `nop_bai/p2/goc/4.json`
-- Bản sau sửa STT 4 (chờ xuất sau kiểm chéo): `nop_bai/p1/4.json`, `nop_bai/p2/4.json`
+- Sổ quyết định có tổng hợp mục QC #1–#9 từ STT 4: [`QUYET_DINH.md`](../../QUYET_DINH.md)
+- Bản gốc và bản sau sửa Phase 2 (chờ chốt Phase 1): `nop_bai/p2/goc/4.json`, `nop_bai/p2/4.json`
 
 ## 5. Tự đánh giá và bài học rút ra
 
-- Việc kiểm định sớm lô đầu tiên bằng đối chiếu cả ba nguồn (tọa độ/góc trong JSON, mật độ điểm trong point cloud `.pcd` và ảnh camera `rgb.jpg`) giúp phát hiện sớm các lỗi dễ bị bỏ qua bằng mắt thường như đảo hướng 180° ngay tại frame gối (`360°` so với `-180°`) và lỗi thuộc tính mặc định `uncertain`/`truncated` lặp lại hàng loạt khi sao chép khung trên CVAT.
-- Khi tiến hành gán tay khúc `11–16`, cần khóa sẵn thói quen kiểm tra lại thuộc tính `uncertain = không`, `truncated = không` trước khi tạo khối mới, kiểm tra chiều mũi khối nhất quán ở hai frame gối (`11` và `16`), và sao lưu ngay bản gốc vào `goc/4.json` trước bất kỳ chỉnh sửa kiểm chéo nào.
+- Đối chiếu trực tiếp từng ảnh `rgb.jpg` theo từng frame là bước cực kỳ quan trọng vì point cloud bài lab dùng hệ tọa độ cố định trong khi camera tiến dần về phía trước; nếu chỉ nhìn point cloud rất dễ giữ nhầm các vật đã đi ra sau góc nhìn camera (như xe xanh và người đi xe đạp từ F14 trở đi).
+- Sao lưu ngay `nop_bai/p1/goc/4.json` ngay sau khi hoàn tất gán tay lần đầu giúp an tâm sửa bản làm việc `nop_bai/p1/4.json` theo các quyết định mới nhất của nhóm (#10, #13, #14) mà không ảnh hưởng tính nguyên vẹn của bản gốc chấm điểm cá nhân.
