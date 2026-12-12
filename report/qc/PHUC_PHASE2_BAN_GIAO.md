@@ -41,7 +41,7 @@ Chi tiết: [các dòng cần kiểm tra](phuc_p2_khac_biet_frame3_frame7.csv). 
 | 14 | Pedestrian | (22.666, 8.663) | 0.361 × 0.576 × 1.880 |
 | 15 | Van | (34.814, 3.529) | 4.100 × 1.953 × 1.995 |
 
-## Ba ca cần Phúc và Phách đối chiếu
+## Ba ca kích thước đã chốt theo bản Phúc
 
 | gid | Kích thước Phúc L × W × H (m) | Kích thước Phách L × W × H (m) | Trục vượt 15% |
 |---:|---|---|---|
@@ -49,4 +49,6 @@ Chi tiết: [các dòng cần kiểm tra](phuc_p2_khac_biet_frame3_frame7.csv). 
 | 11 | 1.470 × 0.694 × 1.662 | 2.114 × 0.694 × 1.662 | L: 43.8% |
 | 13 | 0.458 × 0.530 × 1.720 | 0.620 × 0.636 × 1.720 | L: 35.4%, W: 20.1% |
 
-Hai người đối chiếu ảnh RGB và point cloud, thống nhất kích thước rồi chủ khúc tự sửa bản làm việc. Không thay đổi `goc/`. Không có bất đồng gid tại F7 trong lần kiểm tra này.
+**Kết luận do Phúc xác nhận:** Phách đã đồng ý dùng kích thước của Phúc tại F7. Phách lấy `nop_bai/p2/2.json` và bảng bàn giao F7 trong báo cáo này để đối chiếu đúng vật/gid, tiếp tục nối Track trong phần mình và chỉnh kích thước theo phương án đã chốt, đặc biệt gid 2, 11 và 13. Phách tự sửa trên CVAT, xuất lại `nop_bai/p2/3.json`, giữ nguyên bản gốc của mình.
+
+Các số liệu bất đồng ở trên là kết quả trước khi Phách áp dụng phương án này. Chưa kiểm tra bản Phách sau sửa nên chưa đánh dấu đã hết lỗi trong dữ liệu xuất. Không có bất đồng gid tại F7 trong lần kiểm tra trước sửa.
