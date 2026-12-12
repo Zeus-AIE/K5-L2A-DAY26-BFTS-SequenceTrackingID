@@ -6,7 +6,17 @@ Báo cáo giữ số liệu kiểm tra trước sửa để đối chiếu. Theo
 
 Bản tham chiếu: [nhãn Phase 1 của Phúc — 2.json](../../nop_bai/p1/2.json). Phách tự sửa trên CVAT rồi xuất lại `nop_bai/p1/3.json`; giữ nguyên `nop_bai/p1/goc/3.json`.
 
-## Cấu trúc và phạm vi
+
+## Cập nhật sau kiểm chéo của Hòa — 12/12/2026
+
+- Phúc đã sửa trên CVAT và xuất lại `nop_bai/p1/2.json`: **75 cuboid, mỗi frame 3–7 có 15 khối**; không có Track, gid để trống.
+- Đã bỏ bốn Pedestrian có x âm ở mỗi frame 3–7 vì ngoài ảnh RGB theo đối chiếu và xác nhận của Phúc. Tổng cộng giảm 20 khối so với bản gốc 95 khối.
+- Van F3 dài đúng **3,90 m**. Van F7 dài khoảng **4,34 m** theo bản Phúc đã chỉnh dựa trên quan sát; không tự áp 3,90 m cho F7.
+- `nop_bai/p1/goc/2.json` giữ nguyên bản xuất trước kiểm chéo, SHA256 `44f6f1f353da0d8b59fbbfa5e2691ff6bfb956d6cd43e83240c4012d8d40bb72`.
+- Phách cần lấy lại bản `2.json` mới để bỏ bốn Pedestrian ngoài ảnh ở F7. Các số liệu 19 khối và 21 dòng bất đồng bên dưới là lịch sử kiểm tra **trước sửa**, không phải trạng thái mới nhất.
+- Theo phản hồi Hòa do Phúc cung cấp, Hòa đã bỏ Truck gán cho Bus ở F0–F3. Chờ bản xuất mới của Hòa để kiểm lại chỗ nối F3.
+
+## Cấu trúc và phạm vi (bản Phách ban đầu)
 
 - 42 cuboid Shape, không có Track; đúng frame 7–11: 14 / 10 / 6 / 6 / 6 khối.
 - 42/42 khối có tọa độ hữu hạn, kích thước dương và tâm trong bán kính 40 m; gid đều để trống.
