@@ -7,6 +7,13 @@ Báo cáo giữ số liệu kiểm tra trước sửa để đối chiếu. Theo
 Bản tham chiếu: [nhãn Phase 1 của Phúc — 2.json](../../nop_bai/p1/2.json). Phách tự sửa trên CVAT rồi xuất lại `nop_bai/p1/3.json`; giữ nguyên `nop_bai/p1/goc/3.json`.
 
 
+
+## Kiểm tra lại bản cuối của Phúc
+
+Phúc đã sửa và lưu trên CVAT, xuất lại `nop_bai/p1/2.json`. Bản mới có 75 cuboid Shape, 15 khối/frame 3–7. Đối chiếu bản STT 1 và STT 3 mới nhất trên repo bằng `tools/ghep.py`: **0 dòng bất đồng ở F3 (STT 1–2), 0 dòng bất đồng ở F7 (STT 2–3)**. Ngưỡng đối chiếu của công cụ: tâm XY cách tối đa 2 m để ghép cặp, kích thước lệch quá 15%, yaw lệch quá 15°, khác lớp hoặc vật chỉ có ở một bản. Kết quả này xác nhận không còn bất đồng theo công cụ ở hai frame gối, không chứng nhận mọi khối đều chính xác trên ảnh và point cloud.
+
+Pedestrian gần (21.57, 8.57) ở F3 đã có W = 0,576 m. Bản gốc `goc/2.json` không thay đổi. Các phần bên dưới giữ lịch sử những lần kiểm tra trước.
+
 ## Cập nhật sau kiểm chéo của Hòa — 12/12/2026
 
 - Phúc đã sửa trên CVAT và xuất lại `nop_bai/p1/2.json`: **75 cuboid, mỗi frame 3–7 có 15 khối**; không có Track, gid để trống.
