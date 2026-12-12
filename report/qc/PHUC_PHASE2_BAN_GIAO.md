@@ -52,3 +52,7 @@ Chi tiết: [các dòng cần kiểm tra](phuc_p2_khac_biet_frame3_frame7.csv). 
 **Kết luận do Phúc xác nhận:** Phách đã đồng ý dùng kích thước của Phúc tại F7. Phách lấy `nop_bai/p2/2.json` và bảng bàn giao F7 trong báo cáo này để đối chiếu đúng vật/gid, tiếp tục nối Track trong phần mình và chỉnh kích thước theo phương án đã chốt, đặc biệt gid 2, 11 và 13. Phách tự sửa trên CVAT, xuất lại `nop_bai/p2/3.json`, giữ nguyên bản gốc của mình.
 
 Các số liệu bất đồng ở trên là kết quả trước khi Phách áp dụng phương án này. Chưa kiểm tra bản Phách sau sửa nên chưa đánh dấu đã hết lỗi trong dữ liệu xuất. Không có bất đồng gid tại F7 trong lần kiểm tra trước sửa.
+
+Kết quả kiểm tra sau bàn giao
+
+Phách đã push bản sau sửa lên main tại commit 94fab19. Đối chiếu lại bản làm việc của Hòa, Phúc và Phách cho kết quả 0 dòng bất đồng tại frame 3 giữa Hòa và Phúc, 0 dòng bất đồng tại frame 7 giữa Phúc và Phách. Ba ca kích thước nêu ở phần trước đã được xử lý trong bản Phách; các bảng và số liệu cũ được giữ để thể hiện quá trình kiểm chéo. Bản gốc của Phúc không thay đổi.
