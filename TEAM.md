@@ -1,36 +1,23 @@
-# Team
+# Team · Day 26
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: BFTS
+- Lớp / Level: Lớp A, Level 2 (`L2A`)
+- Repo nhóm: [K5-L2A-DAY26-BFTS-SequenceTrackingID](https://github.com/Zeus-AIE/K5-L2A-DAY26-BFTS-SequenceTrackingID)
 
 ## Thành viên
 
-Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nhân `1.json`, `2.json`... và khúc frame theo [PHOI_HOP.md](PHOI_HOP.md).
+Danh sách và thứ tự STT lấy từ Day 25 (P1–P5). Khúc frame theo bảng nhóm 5 người trong [PHOI_HOP.md](PHOI_HOP.md). STT khớp với tên tệp cá nhân `1.json` đến `5.json` ở cả hai phase.
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
-
-*(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
+| 1 | Lã Thái Hòa | 2A202603069 | Chờ xác nhận | 0–3 | Trưởng nhóm, quản lý fork và ghép hai phase |
+| 2 | Phan Lê Hoàng Phúc | 2A202603180 | Chờ xác nhận | 3–7 | Giữ guideline, ghi quyết định hiệu chỉnh vào `QUYET_DINH.md` |
+| 3 | Nguyễn Thế Phách | 2A202603045 | Chờ xác nhận | 7–11 | Giữ `SO_ID.csv`, điều phối bàn giao `gid` ở frame gối |
+| 4 | Trịnh Đức Mạnh | 2A202603167 | Chờ xác nhận | 11–16 | QC, giữ `KIEM_CHEO.md` và rà hướng, kích thước tại frame gối |
+| 5 | Nguyễn Huy Vượng | 2A202603133 | Chờ xác nhận | 16–24 | Tổng hợp báo cáo nhóm và số liệu bất đồng trước/sau |
 
 ## Cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
-
-```text
-report/team/<MSSV>_<HoTen>.md
-```
-
-Ví dụ: `report/team/20241234_NguyenVanAn.md`.
-
-### <HoVaTen>-<MSSV>
-
-- **STT & khúc phụ trách:** ...
-- **Vai trò & phần việc cụ thể:** ...
-- **Bằng chứng:** `nop_bai/p1/goc/<số>.json`, `nop_bai/p2/goc/<số>.json`, các dòng đã ghi trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+Mỗi thành viên ghi phần việc và bằng chứng của mình trong báo cáo cá nhân dưới `report/team/`, đặt tên tệp theo mẫu MSSV_HoTen.md. Cập nhật đóng góp thực tế trong mục này khi hoàn thành lab.
