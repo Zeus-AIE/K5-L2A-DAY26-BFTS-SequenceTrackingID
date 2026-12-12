@@ -21,3 +21,5 @@ Danh sách và thứ tự STT lấy từ Day 25 (P1–P5). Khúc frame theo bả
 ## Cá nhân
 
 Mỗi thành viên ghi phần việc và bằng chứng của mình trong báo cáo cá nhân dưới `report/team/`, đặt tên tệp theo mẫu MSSV_HoTen.md. Cập nhật đóng góp thực tế trong mục này khi hoàn thành lab.
+
+Phan Lê Hoàng Phúc phụ trách frame 3 đến frame 7. Phúc hoàn tất 75 cuboid trong bản Phase 1 sau kiểm chéo, nối 15 Track và sử dụng gid từ 1 đến 15 trong Phase 2, đối chiếu đầu nối frame 3 với Hòa và bàn giao frame 7 cho Phách. Phách đã đồng ý lấy kích thước từ bản Phase 2 của Phúc tại frame 7 để điều chỉnh phần của mình. Phúc tổng hợp các kết luận vào sổ quyết định và lưu báo cáo cá nhân tại report/team/2A202603180_PhanLeHoangPhuc.md.
